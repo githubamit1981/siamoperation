@@ -1,0 +1,75 @@
+// ============================================================
+//  Example Logistics CRM — Design Tokens
+//  Brand palette sampled from the client logo:
+//    navy  #294d7f  (primary)
+//    red   #d92a25  (accent)
+// ============================================================
+
+// --- Brand ---------------------------------------------------
+$brand-navy:        #294d7f;
+$brand-navy-dark:   #1d3a63;
+$brand-navy-deep:   #142a4a;
+$brand-red:         #d92a25;
+$brand-red-dark:    #b81f1b;
+
+// --- Bootstrap theme overrides -------------------------------
+$primary:   $brand-navy;
+$secondary: #64748b;
+$success:   #0f9d58;
+$info:      #0ea5e9;
+$warning:   #f59e0b;
+$danger:    $brand-red;
+$light:     #f5f7fa;
+$dark:      #142a4a;
+
+// Operational status colours (milestones, job states)
+$status-draft:      #94a3b8;
+$status-progress:   #0ea5e9;
+$status-transit:    #6366f1;
+$status-customs:    #f59e0b;
+$status-delivered:  #0f9d58;
+$status-blocked:    $brand-red;
+$status-closed:     #475569;
+
+// --- Typography ----------------------------------------------
+$font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-size-base:   0.9rem;
+$line-height-base: 1.55;
+$headings-font-weight: 600;
+
+// --- Shape ---------------------------------------------------
+$border-radius:    .5rem;
+$border-radius-sm: .375rem;
+$border-radius-lg: .75rem;
+$border-radius-xl: 1rem;
+$border-color:     #e2e8f0;
+
+// --- Components ----------------------------------------------
+$body-bg:          #f1f4f9;
+$body-color:       #1e293b;
+
+$card-border-color:      $border-color;
+$card-border-radius:     $border-radius-lg;
+$card-cap-bg:            #fff;
+$card-spacer-y:          1rem;
+$card-spacer-x:          1.15rem;
+
+$input-btn-focus-width:  .18rem;
+$input-border-color:     #cbd5e1;
+$input-focus-border-color: lighten($brand-navy, 25%);
+$input-placeholder-color: #94a3b8;
+
+$table-cell-padding-y:   .62rem;
+$table-cell-padding-x:   .75rem;
+$table-th-font-weight:   600;
+$table-hover-bg:         rgba($brand-navy, .04);
+
+$dropdown-border-color:  $border-color;
+$dropdown-border-radius: $border-radius;
+
+$offcanvas-horizontal-width: 270px;
+
+// --- Layout metrics (also mirrored as CSS custom properties) --
+$sidebar-width:           264px;
+$sidebar-width-collapsed:  74px;
+$topbar-height:            62px;

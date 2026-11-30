@@ -1,0 +1,48 @@
+# Client source material: real business data, large files and credentials. Never commit.
+/SRC/
+
+# Local tooling and backups
+/.claude/
+/backups/
+/siam_backups/
+*.sql
+*.zip
+*.log
+
+# The Laravel app keeps its own rules in crm/.gitignore; these are extra guards.
+/crm/.env
+/crm/.env.*
+!/crm/.env.example
+/crm/vendor/
+/crm/node_modules/
+/crm/public/build/
+/crm/storage/*.key
+/crm/storage/logs/
+/crm/storage/app/backups/
+/crm/tests.zip
+
+# Android test builds served from the site for download (built in app_development/mobile, not source)
+crm/public/images/*.apk
+
+# Never push: local copies of the live site, old code, upload packages, editor and tool workspaces
+/important_files_forwork/
+/crm/OLD/
+/deploy-packages/
+/.vscode/
+/.superpowers/
+# Secrets that must never be committed, wherever they appear
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+GoogleService-Info.plist
+*.pem
+id_rsa*
+id_ed25519*
+
+# Database exports and dumps kept beside the code (never pushed)
+/database_export/
+/db_export/
+
+# Local tool that makes the public GitHub version (never published)
+/publish-tools/

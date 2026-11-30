@@ -1,0 +1,10 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+    # Level 1 is enforced. Level 2 already reports
+    # ~260 Eloquent generic-type findings that are noise rather than defects; raise the level
+    # only together with a baseline.
+    level: 1

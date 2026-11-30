@@ -1,0 +1,24 @@
+{
+    "preset": "laravel",
+    "notPath": [
+        "bootstrap/app.php",
+        "public/index.php"
+    ],
+    "exclude": [
+        "config"
+    ],
+    "rules": {
+        "concat_space": { "spacing": "one" },
+        "unary_operator_spaces": false,
+        "not_operator_with_successor_space": false,
+        "single_line_empty_body": false,
+        "ordered_imports": false,
+        "fully_qualified_strict_types": false,
+        "ordered_traits": false,
+        "class_attributes_separation": false,
+        "new_with_parentheses": false,
+        "no_unused_imports": false,
+        "blank_line_before_statement": false,
+        "array_indentation": false
+    }
+}
