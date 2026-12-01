@@ -71,7 +71,7 @@ class SmokeTest extends TestCase
             '/jobs', '/jobs/create', "/jobs/{$job->id}", "/jobs/{$job->id}/edit",
             "/jobs/{$job->id}/vehicles/create",
             '/vehicles', "/vehicles/{$vehicle->id}/edit",
-            '/milestones', "/milestones/vehicle/{$vehicle->id}",
+            "/milestones/vehicle/{$vehicle->id}",
             '/detention', "/detention/{$detention->id}",
             '/lr',
             '/reports', '/reports/transport-record', '/reports/detention-register',
@@ -129,6 +129,9 @@ class SmokeTest extends TestCase
         foreach ($routes as $route) {
             $this->actingAs($admin)->get($route)->assertOk("Route {$route} did not return 200.");
         }
+
+        // The old milestone list now hands over to the vehicle board's card view.
+        $this->actingAs($admin)->get('/milestones')->assertRedirect(route('vehicles.board', ['view' => 'cards', 'sort' => 'stale']));
     }
 
     public function test_an_issued_invoice_renders_its_printable_version(): void

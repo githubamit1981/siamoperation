@@ -293,14 +293,26 @@ class LorryReceiptTest extends TestCase
 
     public function test_editing_an_lr_keeps_its_number(): void
     {
+        $this->actingAs($this->admin())->post('/lr/document', $this->lrPayload());
+        $lr = LrRegister::latest('id')->firstOrFail();
+
+        // Only an admin may correct the number (next test); from anyone else a posted number is ignored.
+        $operations = User::where('email', 'road.admin@example.com')->firstOrFail();
+        $operations->forceFill(['must_change_password' => false])->save();
+        $this->actingAs($operations)->put("/lr/{$lr->id}", $this->lrPayload(['to_place' => 'SILIGURI', 'lr_no' => '999', 'job_vehicle_id' => $lr->job_vehicle_id]))->assertSessionHasNoErrors();
+
+        $this->assertSame('26270000001', $lr->fresh()->lr_no);
+        $this->assertSame('SILIGURI', $lr->fresh()->to_place);
+    }
+
+    public function test_an_admin_can_correct_the_lr_number_to_an_unused_one(): void
+    {
         $admin = $this->admin();
         $this->actingAs($admin)->post('/lr/document', $this->lrPayload());
         $lr = LrRegister::latest('id')->firstOrFail();
 
-        $this->actingAs($admin)->put("/lr/{$lr->id}", $this->lrPayload(['to_place' => 'SILIGURI', 'lr_no' => '999', 'job_vehicle_id' => $lr->job_vehicle_id]))->assertSessionHasNoErrors();
-
-        $this->assertSame('26270000001', $lr->fresh()->lr_no);
-        $this->assertSame('SILIGURI', $lr->fresh()->to_place);
+        $this->actingAs($admin)->put("/lr/{$lr->id}", $this->lrPayload(['lr_no' => '999', 'job_vehicle_id' => $lr->job_vehicle_id]))->assertSessionHasNoErrors();
+        $this->assertSame('999', $lr->fresh()->lr_no);
     }
 
     /**
@@ -347,12 +359,18 @@ class LorryReceiptTest extends TestCase
         $admin = $this->admin();
         $transporter = \App\Models\Vendor::create(['code' => 'TST-MD', 'name' => 'SAMPLE ROAD LINES', 'pan' => 'ABCPD1234E', 'is_transporter' => true, 'is_active' => true]);
 
+        // The LR itself carries the truck and the weight; the money is entered on the LR's payment page.
         $this->actingAs($admin)->post('/lr/document', $this->lrPayload([
-            'transporter_id' => $transporter->id, 'trip_freight' => 23500, 'advance_percent' => 80, 'advance_paid' => 18565,
-            'debit_amount' => 364, 'debit_remarks' => 'Kraft paper', 'actual_weight' => 11.5, 'weight_unit' => 'MTS', 'bid_rate_per_mt' => 2000,
+            'transporter_id' => $transporter->id, 'actual_weight' => 11.5, 'weight_unit' => 'MTS',
         ]))->assertSessionHasNoErrors();
-
         $lr = LrRegister::latest('id')->firstOrFail();
+
+        $this->actingAs($admin)->put(route('jobs.lr-payment.update', [$lr->jobVehicle->job_id, $lr]), [
+            'transporter_id' => $transporter->id, 'trip_freight' => 23500, 'advance_percent' => 80, 'advance_paid' => 18565,
+            'debit_amount' => 364, 'debit_remarks' => 'Kraft paper', 'bid_rate_per_mt' => 2000,
+        ])->assertSessionHasNoErrors();
+
+        $lr->refresh();
         $this->assertEqualsWithDelta(1.0, (float) $lr->tds_percent, 0.001);
         $this->assertEqualsWithDelta(235, (float) $lr->tds_amount, 0.01);
         $this->assertEqualsWithDelta(18565, (float) $lr->advance_payable, 0.01);          // 23,500 × 80% − 235

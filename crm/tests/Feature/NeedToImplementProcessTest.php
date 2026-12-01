@@ -140,7 +140,7 @@ class NeedToImplementProcessTest extends TestCase
         $user = $this->customerUser();
         $other = Customer::where('id', '!=', $user->customer_id)->firstOrFail();
 
-        $this->actingAs($user)->get('/portal/requests')->assertOk()->assertSee('Request a booking');
+        $this->actingAs($user)->get('/portal/requests')->assertOk()->assertSee('Book a shipment or ask for a quotation');
         $this->actingAs($user)->post('/portal/requests', $this->requestPayload(['customer_id' => $other->id, 'cargo_description' => '<b>Parts</b>']))->assertRedirect(route('portal.requests'));
 
         $request = BookingRequest::firstOrFail();

@@ -216,9 +216,12 @@ class ScaleQueriesTest extends TestCase
         $this->get('/invoices?q=' . urlencode($job->job_no))->assertOk()->assertSee('SLTR2627/777');
         $this->get('/invoices?q=' . urlencode(substr($job->customer->name, 2, 5)))->assertOk()->assertSee('SLTR2627/777');
         $this->get('/vehicles?q=WB55Q')->assertOk()->assertSee('WB55Q9001');
-        foreach (['/cost-sheets', '/expenses', '/vendor-bills', '/quotations', '/receipts', '/detention', '/milestones', '/parking'] as $list) {
+        foreach (['/cost-sheets', '/expenses', '/vendor-bills', '/quotations', '/receipts', '/detention', '/parking'] as $list) {
             $this->get($list . '?q=' . urlencode($job->job_no))->assertOk();
         }
+        // Milestone updates now live on the vehicle board's card view; the old list hands the search over to it.
+        $this->get('/milestones?q=' . urlencode($job->job_no))
+            ->assertRedirect(route('vehicles.board', ['view' => 'cards', 'sort' => 'stale', 'q' => $job->job_no]));
     }
 
     public function test_a_parking_search_stays_inside_the_jobs_the_user_may_see(): void

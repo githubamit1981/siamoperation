@@ -12,6 +12,7 @@ use App\Services\Jobs\BlRelease;
 use App\Services\Jobs\ImportClearance;
 use App\Support\ActionQueue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\MakesJobs;
 use Tests\TestCase;
 
@@ -56,7 +57,7 @@ class ProcessAuditTest extends TestCase
         ];
     }
 
-    /** @dataProvider matrix */
+    #[DataProvider('matrix')]
     public function test_each_mode_and_direction_gets_exactly_its_own_panels(string $mode, string $type, array $expected): void
     {
         $job = $this->makeJob($mode, $type);
@@ -72,7 +73,7 @@ class ProcessAuditTest extends TestCase
         }
     }
 
-    /** @dataProvider modes */
+    #[DataProvider('modes')]
     public function test_every_mode_takes_a_unit_delivers_it_and_moves_the_job_on_by_itself(string $mode, string $unitNo): void
     {
         $job = $this->makeJob($mode, 'export');

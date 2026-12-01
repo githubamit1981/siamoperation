@@ -81,7 +81,7 @@
     {{-- The Android app, for people signing in from a browser (inside the app there is nothing to download). --}}
     @if (empty($inApp))
         <div class="text-center mt-3">
-            <a href="{{ asset('images/siam-logistics-0.1.5-test.apk') }}" download title="Download the Android app"
+            <a href="{{ asset('images/siam-logistics-app.apk') }}" download title="Download the Android app"
                class="d-inline-flex text-decoration-none" style="color: #3ddc84; font-size: 2.1rem; line-height: 1;">
                 <i class="bi bi-android2" aria-hidden="true"></i>
                 <span class="visually-hidden">Download the Android app</span>

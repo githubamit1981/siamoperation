@@ -169,8 +169,10 @@ ${paths.map(([, fill, d]) => `        <path android:fillColor="${fill}" android:
     return sharp({ create: { width: size, height: size, channels: 4, background: bg } })
       .composite([{ input: art, gravity: 'centre' }]).png();
   };
-  await (await onSquare(svgs.mark, 1024, 0.62, '#ffffff')).toFile(path.join(OUT, 'icon-only.png'));
-  await (await onSquare(svgs.mark, 1024, 0.50, { r: 0, g: 0, b: 0, alpha: 0 })).toFile(path.join(OUT, 'icon-foreground.png'));
+  // The mark fills most of the icon: Android shows only the middle two-thirds of an adaptive icon and also insets
+  // the foreground, so a smaller mark looks tiny on the home screen.
+  await (await onSquare(svgs.mark, 1024, 0.90, '#ffffff')).toFile(path.join(OUT, 'icon-only.png'));
+  await (await onSquare(svgs.mark, 1024, 0.85, { r: 0, g: 0, b: 0, alpha: 0 })).toFile(path.join(OUT, 'icon-foreground.png'));
   await sharp({ create: { width: 1024, height: 1024, channels: 4, background: '#ffffff' } }).png().toFile(path.join(OUT, 'icon-background.png'));
   await (await onSquare(svgs.logo, 2732, 0.40, '#ffffff')).toFile(path.join(OUT, 'splash.png'));
   await (await onSquare(svgs.logo, 2732, 0.40, '#ffffff')).toFile(path.join(OUT, 'splash-dark.png'));

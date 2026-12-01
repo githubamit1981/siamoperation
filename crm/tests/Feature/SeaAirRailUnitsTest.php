@@ -70,7 +70,7 @@ class SeaAirRailUnitsTest extends TestCase
         $road = $this->job('road');
         $this->flushSession();   // the "job created" message from the last booking would otherwise appear on the next page
 
-        $this->get("/jobs/{$sea->id}")->assertOk()->assertSee('Add container')->assertSee('Containers &amp; milestones', false)->assertDontSee('Add vehicle');
+        $this->get("/jobs/{$sea->id}")->assertOk()->assertSee('Add container')->assertSeeInOrder(['data-bs-target="#tab-vehicles"', 'Containers'], false)->assertDontSee('Add vehicle');
         $this->get("/jobs/{$rail->id}")->assertOk()->assertSee('Add wagon');
         // A road job's trucks come in through their LR.
         $this->get("/jobs/{$road->id}")->assertOk()->assertSee('Add LR')->assertDontSee('Add vehicle');

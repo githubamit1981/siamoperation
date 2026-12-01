@@ -148,7 +148,7 @@ class AppLookTest extends TestCase
 
     public function test_staff_sign_in_offers_the_android_app_in_a_browser_only(): void
     {
-        $apk = asset('images/siam-logistics-0.1.5-test.apk');
+        $apk = asset('images/siam-logistics-app.apk');
 
         $this->withHeader('User-Agent', 'Mozilla/5.0 (Linux; Android 14) Chrome/133.0 Mobile')->get(route('login'))->assertOk()
             ->assertSee('Download the Android app')->assertSee('href="' . $apk . '"', false);
